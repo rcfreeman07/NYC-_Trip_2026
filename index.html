@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NYC Trip" />
+  <title>NYC Christmas Trip · Dec 4–7, 2026</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #f0eee8;
+      --pine: #133c2b;
+      --pine-light: #1e563f;
+      --pine-tint: #eaf3ee;
+      --berry: #b32638;
+      --berry-tint: #fdf0f2;
+      --gold: #a67113;
+      --gold-tint: #fcf6e8;
+      --amber: #b45309;
+      --amber-tint: #fef4e6;
+      --blue: #1d4ed8;
+      --blue-tint: #eff6ff;
+      --text: #18211d;
+      --text-muted: #52605a;
+      --border: #e5e2d9;
+      --shadow: 0 2px 10px rgba(19, 60, 43, 0.06);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --tab-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(var(--tab-height) + env(safe-area-inset-bottom, 12px) + 24px);
+      position: relative;
+    }
+
+    @media (min-width: 560px) {
+      body {
+        background: #e9e6de;
+      }
+      .app-shell {
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--pine);
+      color: #ffffff;
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .search-wrap {
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      padding: 0 38px 0 36px;
+      font-size: 15px;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #ffffff;
+    }
+
+    .search-input:focus::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.8;
+      display: flex;
+    }
+
+    .search-input:focus ~ .search-icon {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 14px 14px 20px;
+    }
+
+    /* Horizontal Scrollable Pills */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pill-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 38px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(19, 60, 43, 0.2);
+    }
+
+    .pill.sub-active {
+      background: var(--berry);
+      border-color: var(--berry);
+      color: #ffffff;
+    }
+
+    /* Day Hero Banner */
+    .day-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: -0.01em;
+    }
+
+    .day-hotel {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .quick-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .jump-chip {
+      background: var(--surface-soft);
+      color: var(--pine);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .jump-chip:active {
+      background: var(--pine-tint);
+    }
+
+    /* Timeline Cards */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .stop-card.highlight-birthday {
+      border-left: 4px solid var(--berry);
+    }
+
+    .stop-card.highlight-backup {
+      background: #faf9f5;
+      border-style: dashed;
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .time-pill {
+      display: inline-block;
+      background: var(--pine-tint);
+      color: var(--pine);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .time-pill.alert {
+      background: var(--berry-tint);
+      color: var(--berry);
+    }
+
+    .stop-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .stop-address {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .stop-desc {
+      margin: 7px 0 0;
+      font-size: 14px;
+      color: #2c3732;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-gf {
+      background: var(--pine-tint);
+      color: var(--pine-light);
+    }
+
+    .badge-warn {
+      background: var(--amber-tint);
+      color: var(--amber);
+    }
+
+    .badge-danger {
+      background: var(--berry-tint);
+      color: var(--berry);
+    }
+
+    .badge-info {
+      background: var(--blue-tint);
+      color: var(--blue);
+    }
+
+    .badge-gold {
+      background: var(--gold-tint);
+      color: var(--gold);
+    }
+
+    .badge-neutral {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .action-link.maps {
+      background: var(--blue-tint);
+      border-color: #dbeafe;
+      color: var(--blue);
+    }
+
+    .action-link:active {
+      opacity: 0.8;
+    }
+
+    /* Callout Banners */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13.5px;
+    }
+
+    .callout-gf {
+      background: var(--pine-tint);
+      border-color: #cfe5d8;
+      color: #133c2b;
+    }
+
+    .callout-warn {
+      background: var(--amber-tint);
+      border-color: #f9dfb7;
+      color: #7c3a06;
+    }
+
+    .callout-info {
+      background: var(--blue-tint);
+      border-color: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    /* Section Headers */
+    .section-label {
+      margin: 16px 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-label:first-child {
+      margin-top: 4px;
+    }
+
+    /* Directory Place Cards */
+    .place-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .place-card.featured {
+      border: 1.5px solid #d4af37;
+      background: #fffdf7;
+    }
+
+    .place-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .place-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .place-area {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Checklist */
+    .progress-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--pine);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--pine-light);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .check-card.done {
+      background: #f4f7f5;
+      opacity: 0.78;
+    }
+
+    .check-card.done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--pine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      background: #ffffff;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .check-card.done .check-box {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .check-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 3px;
+    }
+
+    .check-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Tips List */
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: #2c3732;
+    }
+
+    /* Bottom Navigation Bar (iOS style) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(env(safe-area-inset-bottom, 6px) + 6px);
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 48px;
+      border-radius: 10px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--pine);
+      font-weight: 700;
+    }
+
+    .nav-btn.active .nav-icon-wrap {
+      background: var(--pine-tint);
+      color: var(--pine);
+    }
+
+    .nav-icon-wrap {
+      width: 34px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--tab-height) + env(safe-area-inset-bottom, 10px) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--pine);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state p {
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-row">
+        <div>
+          <h1 class="brand-title">
+            <span aria-hidden="true">🎄</span> NYC Christmas Trip
+          </h1>
+          <p class="brand-sub">Fri Dec 4 – Mon Dec 7, 2026 · Kids 6–12 · Celiac-Safe Guide</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <a href="https://docs.google.com/spreadsheets/d/18qnLdYHWUd7liXskhxZ8k0jg6UWUV84wfrjuldFdfgs/edit" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;" aria-label="Open shared Google Sheet">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            Sheet
+          </a>
+          <button type="button" class="icon-btn" id="hotelsQuickBtn" aria-label="Jump to hotels and bookings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+            Hotels
+          </button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <label for="globalSearch" class="sr-only">Search schedule, gluten-free food, restrooms, or places</label>
+        <input
+          type="search"
+          id="globalSearch"
+          class="search-input"
+          placeholder="Search stops, GF food, restrooms, streets..."
+          autocomplete="off"
+        />
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">&times;</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent" aria-live="polite"></main>
+
+    <nav class="bottom-nav" aria-label="Trip sections">
+      <button type="button" class="nav-btn active" data-tab="schedule">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        </span>
+        <span>Schedule</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="gf">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span>Gluten-Free</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="food">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        </span>
+        <span>Kids &amp; Food</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="restrooms">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span>Restrooms</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="book">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span>Book &amp; Tips</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const TRIP_DATA = {
+      hotels: [
+        {
+          id: "nester-finn",
+          name: "Nester Finn Financial District",
+          dates: "Fri Dec 4 – Sun Dec 6 (check-out 9 AM)",
+          address: "1 Platt St, New York, NY",
+          area: "FiDi",
+          notes: "Check-in is typically around 4 PM — plan on bag drop at 10:45 AM Friday and ask about early check-in."
+        },
+        {
+          id: "hyatt-centric",
+          name: "Hyatt Centric Times Square",
+          dates: "Sun Dec 6 – Mon Dec 7 (check-out 7:30 AM)",
+          address: "Hyatt Centric Times Square, W 45th St, New York, NY",
+          area: "Times Sq",
+          notes: "Drop bags Sunday morning around 9 AM; return to rest and check in at 2 PM. Take bags with you Monday morning."
+        }
+      ],
+      bookings: [
+        {
+          id: "b-statue",
+          title: "Statue of Liberty — Pedestal Reserve",
+          when: "Fri Dec 4 · 1:00 PM ticket",
+          details: "Book Pedestal Reserve (or Crown if available; 162 steps, 42-inch minimum) at statuecitycruises.com — the only authorized seller. Confirm whether 1 PM is ferry or security time and check last return ferry (~3:30 PM winter).",
+          url: "https://www.statuecitycruises.com",
+          urlLabel: "statuecitycruises.com"
+        },
+        {
+          id: "b-summit",
+          title: "SUMMIT One Vanderbilt — Sunset Slot",
+          when: "Sat Dec 5 · ~3:45 PM",
+          details: "Book sunset slot (sunset ~4:30 PM). Allow 60–90 minutes. Next to Grand Central."
+        },
+        {
+          id: "b-rockettes",
+          title: "Rockettes Christmas Spectacular",
+          when: "Sun Dec 6 · 7:00 PM",
+          details: "About 90 minutes at Radio City Music Hall. Confirm Dec 6 showtimes at rockettes.com.",
+          url: "https://www.rockettes.com",
+          urlLabel: "rockettes.com"
+        },
+        {
+          id: "b-senza",
+          title: "Senza Gluten — Birthday Dinner",
+          when: "Sat Dec 5 · 7:00 PM",
+          details: "206 Sullivan St, Greenwich Village (100% GF Italian, open daily 4 PM–9:15 PM). Mention the birthday and celiac when reserving."
+        },
+        {
+          id: "b-keste",
+          title: "Kesté Pizza e Vino — Friday Lunch",
+          when: "Fri Dec 4 · 11:30 AM",
+          details: "77 Fulton St (separate gluten-free kitchen & oven). Confirm opening time."
+        },
+        {
+          id: "b-friedmans",
+          title: "Friedman's at the Edison — Backup Dinner",
+          when: "Backup option",
+          details: "228 W 47th St (dedicated gluten-free). Confirm it is open."
+        }
+      ],
+      days: [
+        {
+          id: "fri",
+          short: "Fri 4",
+          title: "Fri Dec 4: Arrive & Statue of Liberty",
+          hotel: "Nester Finn Financial District (1 Platt St)",
+          defaultArea: "FiDi",
+          defaultRestroomArea: "Lower Manhattan",
+          stops: [
+            {
+              time: "10:02 AM",
+              title: "Arrive at Penn Station",
+              address: "Penn Station, New York, NY",
+              desc: "Take the 2/3 express subway to Fulton St (~15–20 min + 3-min walk) or a cab (~25–40 min).",
+              badges: [{ text: "Transit", cls: "badge-info" }]
+            },
+            {
+              time: "10:45 AM",
+              title: "Drop bags at Nester Finn",
+              address: "1 Platt St, New York, NY",
+              desc: "Check-in is typically around 4 PM. Ask about early check-in.",
+              badges: [{ text: "Hotel", cls: "badge-neutral" }]
+            },
+            {
+              time: "11:30 AM",
+              title: "Early lunch: Kesté Pizza e Vino",
+              address: "77 Fulton St, New York, NY",
+              desc: "Separate gluten-free kitchen and oven. Confirm opening time before heading over.",
+              badges: [
+                { text: "Separate GF Kitchen", cls: "badge-gf" },
+                { text: "Confirm Hours", cls: "badge-warn" }
+              ]
+            },
+            {
+              time: "12:15 PM",
+              title: "Cab to Battery Park",
+              address: "Battery Park, New York, NY",
+              desc: "About 10 minutes by cab for Statue of Liberty security screening. Use restrooms before boarding the ferry.",
+              badges: [{ text: "Restroom Stop First", cls: "badge-info" }]
+            },
+            {
+              time: "1:00 PM",
+              title: "Statue of Liberty (Pedestal)",
+              address: "Battery Park Statue City Cruises, New York, NY",
+              desc: "Ferry to Liberty Island (pedestal). Skip Ellis Island. Confirm with Statue City Cruises whether 1 PM is ferry or security time, and confirm last return ferry (winter ferries stop early, ~3:30 PM).",
+              badges: [
+                { text: "Book Ahead", cls: "badge-danger" },
+                { text: "Windy — Bundle Up", cls: "badge-info" }
+              ]
+            },
+            {
+              time: "4:00 PM",
+              title: "SeaGlass Carousel in Battery Park",
+              address: "SeaGlass Carousel, Battery Park, New York, NY",
+              desc: "Return to Battery Park and ride the glowing fish carousel — lit up at dusk (sunset ~4:30 PM). Confirm winter hours.",
+              badges: [
+                { text: "Kid Favorite", cls: "badge-gold" },
+                { text: "Confirm Winter Hours", cls: "badge-warn" }
+              ]
+            },
+            {
+              time: "4:45 PM",
+              title: "Hotel check-in & rest",
+              address: "1 Platt St, New York, NY",
+              desc: "Head back to Nester Finn, check in, and recharge.",
+              badges: [{ text: "Rest", cls: "badge-neutral" }]
+            },
+            {
+              time: "6:00 PM",
+              title: "Early dinner: Springbone Kitchen",
+              address: "74 Pearl St, New York, NY",
+              desc: "100% gluten-free. Early to bed after travel day.",
+              badges: [{ text: "100% Gluten-Free", cls: "badge-gf" }]
+            }
+          ]
+        },
+        {
+          id: "sat",
+          short: "Sat 5",
+          title: "Sat Dec 5: Central Park, SUMMIT & Village Birthday",
+          hotel: "Nester Finn Financial District (1 Platt St)",
+          defaultArea: "Village",
+          defaultRestroomArea: "Village & Brooklyn",
+          stops: [
+            {
+              time: "8:30 AM",
+              title: "SoHo workout class",
+              address: "SoHo, New York, NY",
+              desc: "Morning workout in SoHo.",
+              badges: [{ text: "Morning", cls: "badge-neutral" }]
+            },
+            {
+              time: "9:45 AM",
+              title: "Cab back to Nester Finn",
+              address: "1 Platt St, New York, NY",
+              desc: "Pick up the rest of the group at the hotel.",
+              badges: [{ text: "Regroup", cls: "badge-neutral" }]
+            },
+            {
+              time: "10:15 AM",
+              title: "Breakfast: Springbone Kitchen",
+              address: "74 Pearl St, New York, NY",
+              desc: "100% gluten-free. Restroom stop at the hotel or Fulton Center first.",
+              badges: [
+                { text: "100% Gluten-Free", cls: "badge-gf" },
+                { text: "Restroom Stop First", cls: "badge-info" }
+              ]
+            },
+            {
+              time: "11:00 AM",
+              title: "Quick Brooklyn Bridge walk",
+              address: "Brooklyn Bridge Pedestrian Walkway, New York, NY",
+              desc: "About a 6-minute walk from the hotel. Walk out to the first tower for skyline views (~15 min each way) and skip DUMBO.",
+              badges: [{ text: "Windy — Hats & Gloves", cls: "badge-info" }]
+            },
+            {
+              time: "12:00 PM",
+              title: "Lunch: Hole in the Wall",
+              address: "15 Cliff St, New York, NY",
+              desc: "Gluten-free friendly, not fully dedicated — ask staff about cross-contact.",
+              badges: [{ text: "GF-Friendly · Ask Cross-Contact", cls: "badge-warn" }]
+            },
+            {
+              time: "12:45 PM",
+              title: "Cab to Central Park",
+              address: "Bethesda Terrace, Central Park, New York, NY",
+              desc: "About 30–35 minutes by cab (subway takes ~35–45 minutes with a transfer).",
+              badges: [{ text: "Transit", cls: "badge-info" }]
+            },
+            {
+              time: "1:30 PM",
+              title: "Bethesda Terrace, Fountain & Bow Bridge",
+              address: "Bethesda Fountain, Central Park, New York, NY",
+              desc: "Explore Bethesda Terrace and Fountain, then Bow Bridge and the Mall if energy allows. Restrooms: Loeb Boathouse area or Apple Store (59th St & Fifth Ave). GF snack/cocoa option: Loeb Boathouse (E 72nd St, marks GF items — confirm winter hours & celiac handling).",
+              badges: [
+                { text: "Restroom: Boathouse / Apple 59th", cls: "badge-info" },
+                { text: "GF Option: Loeb Boathouse", cls: "badge-warn" }
+              ]
+            },
+            {
+              time: "2:45 PM",
+              title: "Cab to SUMMIT One Vanderbilt",
+              address: "45 E 42nd St, New York, NY",
+              desc: "About 20 minutes by cab.",
+              badges: [{ text: "Transit", cls: "badge-info" }]
+            },
+            {
+              time: "3:45 PM",
+              title: "SUMMIT One Vanderbilt (Sunset Slot)",
+              address: "SUMMIT One Vanderbilt, 45 E 42nd St, New York, NY",
+              desc: "Next to Grand Central. Sunset is ~4:30 PM; allow 60–90 minutes. Restrooms inside One Vanderbilt and Grand Central.",
+              badges: [
+                { text: "Book Ahead", cls: "badge-danger" },
+                { text: "Restrooms Inside", cls: "badge-info" }
+              ]
+            },
+            {
+              time: "5:15 PM",
+              title: "Cab to Greenwich Village",
+              address: "192 Bleecker St, New York, NY",
+              desc: "About 25–30 minutes in evening traffic.",
+              badges: [{ text: "Transit", cls: "badge-info" }]
+            },
+            {
+              time: "5:45 PM",
+              title: "Birthday treat: Posh Pop Bakeshop",
+              address: "192 Bleecker St, New York, NY",
+              desc: "100% gluten-free bakery for a birthday treat. Order ahead online and confirm hours.",
+              highlight: "birthday",
+              badges: [
+                { text: "🎂 Birthday", cls: "badge-danger" },
+                { text: "100% Gluten-Free", cls: "badge-gf" },
+                { text: "Order Ahead", cls: "badge-warn" }
+              ]
+            },
+            {
+              time: "6:15 PM",
+              title: "Optional: Washington Sq Park & Friends Apt",
+              address: "90 Bedford St, New York, NY",
+              desc: "See the Washington Square Park tree and the Friends apartment building (Grove & Bedford St). Skip if anyone is tired.",
+              badges: [{ text: "Optional", cls: "badge-neutral" }]
+            },
+            {
+              time: "7:00 PM",
+              title: "Birthday dinner: Senza Gluten",
+              address: "206 Sullivan St, New York, NY",
+              desc: "100% gluten-free Italian restaurant (guaranteed GF kitchen); open daily 4 PM–9:15 PM. Mention the birthday and celiac.",
+              highlight: "birthday",
+              badges: [
+                { text: "🎂 Birthday Dinner", cls: "badge-danger" },
+                { text: "100% Gluten-Free", cls: "badge-gf" }
+              ]
+            },
+            {
+              time: "8:30 PM",
+              title: "Cab back to Nester Finn",
+              address: "1 Platt St, New York, NY",
+              desc: "About 15–20 minutes back to Financial District.",
+              badges: [{ text: "Return", cls: "badge-neutral" }]
+            }
+          ]
+        },
+        {
+          id: "sun",
+          short: "Sun 6",
+          title: "Sun Dec 6: Times Square, FAO Schwarz & Rockettes",
+          hotel: "Hyatt Centric Times Square (W 45th St)",
+          defaultArea: "Times Sq",
+          defaultRestroomArea: "Midtown & Times Sq",
+          stops: [
+            {
+              time: "9:00 AM",
+              title: "Move to Hyatt Centric Times Square",
+              address: "Hyatt Centric Times Square, W 45th St, New York, NY",
+              desc: "Check out of Nester Finn. Cab or subway to Hyatt Centric Times Square and drop bags.",
+              badges: [{ text: "Hotel Switch", cls: "badge-info" }]
+            },
+            {
+              time: "9:45 AM",
+              title: "FAO Schwarz opening & toy soldiers",
+              address: "30 Rockefeller Plaza, 49th St, New York, NY",
+              desc: "Walk or cab to 49th St entrance for opening. Hours vary by source (10 AM vs 11 AM Sunday) — confirm Sunday opening. If 11 AM, start with Rockefeller tree & Fifth Ave windows, then FAO at 11.",
+              badges: [
+                { text: "Kid Favorite", cls: "badge-gold" },
+                { text: "Confirm 10 vs 11 AM", cls: "badge-warn" }
+              ]
+            },
+            {
+              time: "11:00 AM",
+              title: "Rockefeller Tree, Fifth Ave & St. Patrick's",
+              address: "Rockefeller Center, New York, NY",
+              desc: "See the Rockefeller Center Christmas Tree, Fifth Avenue holiday windows, and St. Patrick's Cathedral. Sunday is the busiest day for Midtown lights — follow this order.",
+              badges: [{ text: "Restrooms: Concourse Level", cls: "badge-info" }]
+            },
+            {
+              time: "12:15 PM",
+              title: "Brunch: Jack's All Day",
+              address: "Jack's All Day, 8th Ave & W 46th St, New York, NY",
+              desc: "Large gluten-free menu (reviewers mention a dedicated fryer, not confirmed fully dedicated — reserve and tell staff about celiac). Backup: Little Beet, 111 W 40th St (100% GF).",
+              badges: [
+                { text: "Large GF Menu · Tell Staff", cls: "badge-warn" },
+                { text: "Backup: Little Beet (100% GF)", cls: "badge-gf" }
+              ]
+            },
+            {
+              time: "2:00 PM",
+              title: "Rest & check in at Hyatt Centric",
+              address: "Hyatt Centric Times Square, W 45th St, New York, NY",
+              desc: "Check into room and rest before the evening lights and show.",
+              badges: [{ text: "Rest", cls: "badge-neutral" }]
+            },
+            {
+              time: "4:15 PM",
+              title: "Bryant Park Winter Village at dusk",
+              address: "Bryant Park, New York, NY",
+              desc: "Skating, holiday shops, and hot cocoa at dusk. Widely called the cleanest free public restrooms in NYC (NE corner near library steps)!",
+              badges: [
+                { text: "✨ Best Restrooms of Trip", cls: "badge-gold" },
+                { text: "Holiday Lights", cls: "badge-info" }
+              ]
+            },
+            {
+              time: "5:15 PM",
+              title: "Early dinner: Springbone Kitchen",
+              address: "104 W 45th St, New York, NY",
+              desc: "100% gluten-free (~3–5 min walk from Hyatt). Non-GF quick alternatives nearby: Los Tacos No. 1 or 5 Napkin Burger.",
+              badges: [{ text: "100% Gluten-Free", cls: "badge-gf" }]
+            },
+            {
+              time: "6:30 PM",
+              title: "Walk to Radio City Music Hall",
+              address: "Radio City Music Hall, 1260 6th Ave, New York, NY",
+              desc: "Head over early for seating and a restroom stop before the show.",
+              badges: [{ text: "Restroom Stop First", cls: "badge-info" }]
+            },
+            {
+              time: "7:00 PM",
+              title: "Rockettes Christmas Spectacular",
+              address: "Radio City Music Hall, 1260 6th Ave, New York, NY",
+              desc: "About 90 minutes. Confirm the Dec 6 showtime when booking at rockettes.com.",
+              badges: [{ text: "Book Ahead", cls: "badge-danger" }]
+            },
+            {
+              time: "8:45 PM",
+              title: "Times Square at night & optional dessert",
+              address: "Times Square, New York, NY",
+              desc: "See Times Square lit up, then head back to hotel. Optional GF dessert from Posh Pop (315 W 39th St) if it's open.",
+              badges: [{ text: "Optional GF Dessert: Posh Pop", cls: "badge-gf" }]
+            }
+          ]
+        },
+        {
+          id: "mon",
+          short: "Mon 7",
+          title: "Mon Dec 7: Carousel, Macy's & Home",
+          hotel: "Check out 7:30 AM — take bags with you",
+          defaultArea: "Penn / Macy's",
+          defaultRestroomArea: "Midtown & Times Sq",
+          stops: [
+            {
+              time: "7:30 AM",
+              title: "Breakfast & check out with bags",
+              address: "Hyatt Centric Times Square, W 45th St, New York, NY",
+              desc: "Check out of Hyatt Centric and take your bags with you so you don't need to return to the hotel.",
+              badges: [{ text: "Check Out", cls: "badge-warn" }]
+            },
+            {
+              time: "9:30 AM",
+              title: "Cab with bags to Greeley Square",
+              address: "Greeley Square, W 33rd St & Broadway, New York, NY",
+              desc: "33rd St & Broadway, right next to Macy's. Recently renovated public restrooms here too.",
+              badges: [{ text: "Transit", cls: "badge-info" }]
+            },
+            {
+              time: "10:00 AM",
+              title: "Greeley Square Carousel & Macy's Windows",
+              address: "Macy's Herald Square, 151 W 34th St, New York, NY",
+              desc: "Ride the two-story Christmas Carousel at Greeley Square (opened 10 AM last season, $7 tickets — confirm 2026 season & hours), then see Macy's Herald Square holiday windows. Restrooms in Greeley Square or Macy's basement/shoe dept.",
+              badges: [
+                { text: "Kid Favorite", cls: "badge-gold" },
+                { text: "Confirm 2026 Hours", cls: "badge-warn" }
+              ]
+            },
+            {
+              time: "10:45 AM",
+              title: "Cab to Penn Station (Noon Train)",
+              address: "Penn Station, New York, NY",
+              desc: "Arrive around 11:15 AM and grab a snack before your noon train (GF option nearby: Friedman's Herald Square, 132 W 31st St, 8th fl). Assumes Penn Station — confirm your departure station.",
+              badges: [
+                { text: "Confirm Departure Station", cls: "badge-warn" },
+                { text: "Clean Restrooms: Moynihan Hall", cls: "badge-info" }
+              ]
+            },
+            {
+              time: "Backup",
+              title: "If you run behind",
+              address: "",
+              desc: "Skip Macy's holiday windows and leave straight for Penn Station.",
+              highlight: "backup",
+              badges: [{ text: "Contingency", cls: "badge-neutral" }]
+            }
+          ]
+        }
+      ],
+      gfPlaces: [
+        {
+          name: "Kesté Pizza e Vino",
+          address: "77 Fulton St, New York, NY",
+          area: "FiDi",
+          safety: "dedicated",
+          safetyLabel: "Separate GF Kitchen & Oven",
+          planNote: "Planned for Fri 11:30 AM lunch",
+          desc: "Separate gluten-free kitchen and oven. Confirm opening time."
+        },
+        {
+          name: "Springbone Kitchen (FiDi)",
+          address: "74 Pearl St, New York, NY",
+          area: "FiDi",
+          safety: "dedicated",
+          safetyLabel: "100% Gluten-Free",
+          planNote: "Planned for Fri dinner & Sat breakfast",
+          desc: "100% gluten-free. Great for breakfast and an easy early dinner near Nester Finn."
+        },
+        {
+          name: "Hole in the Wall",
+          address: "15 Cliff St, New York, NY",
+          area: "FiDi",
+          safety: "friendly",
+          safetyLabel: "GF-Friendly · Ask Cross-Contact",
+          planNote: "Planned for Sat 12:00 PM lunch",
+          desc: "Gluten-free friendly, not fully dedicated. Ask staff about cross-contact."
+        },
+        {
+          name: "Printemps",
+          address: "1 Wall St, New York, NY",
+          area: "FiDi",
+          safety: "friendly",
+          safetyLabel: "Mostly GF · Ask Cross-Contact",
+          planNote: "",
+          desc: "Mostly gluten-free, not fully dedicated. Ask about cross-contact."
+        },
+        {
+          name: "Senza Gluten",
+          address: "206 Sullivan St, New York, NY",
+          area: "Village",
+          safety: "dedicated",
+          safetyLabel: "100% Gluten-Free",
+          planNote: "Planned for Sat 7:00 PM birthday dinner",
+          desc: "100% gluten-free Italian (guaranteed GF kitchen), open daily 4 PM–9:15 PM. Reserve and mention birthday & celiac. Separate daytime café/bakery (Senza Gluten by Jemiko) at 171 Sullivan St; full restaurant also at 626 10th Ave (Hell's Kitchen)."
+        },
+        {
+          name: "Posh Pop Bakeshop (Village)",
+          address: "192 Bleecker St, New York, NY",
+          area: "Village",
+          safety: "dedicated",
+          safetyLabel: "100% Gluten-Free Bakery",
+          planNote: "Planned for Sat 5:45 PM birthday treat",
+          desc: "100% gluten-free bakery, a short walk from Senza Gluten. Order ahead online & confirm hours. Second location at 315 W 39th St (Midtown)."
+        },
+        {
+          name: "Springbone Kitchen (Midtown)",
+          address: "104 W 45th St, New York, NY",
+          area: "Times Sq",
+          safety: "dedicated",
+          safetyLabel: "100% Gluten-Free",
+          planNote: "Planned for Sun 5:15 PM dinner",
+          desc: "100% gluten-free, about a 3–5 minute walk from Hyatt Centric Times Square."
+        },
+        {
+          name: "Friedman's at the Edison",
+          address: "228 W 47th St, New York, NY",
+          area: "Times Sq",
+          safety: "dedicated",
+          safetyLabel: "Dedicated Gluten-Free",
+          planNote: "Backup dinner option",
+          desc: "Dedicated gluten-free near Times Square. Confirm it is open before going."
+        },
+        {
+          name: "Jack's All Day",
+          address: "8th Ave & W 46th St, New York, NY",
+          area: "Times Sq",
+          safety: "friendly",
+          safetyLabel: "Large GF Menu · Tell Staff",
+          planNote: "Planned for Sun 12:15 PM brunch",
+          desc: "Large gluten-free menu; reviewers mention a dedicated fryer, but not confirmed fully dedicated. Tell staff about celiac. Weekend brunch 11 AM–4 PM."
+        },
+        {
+          name: "Little Beet",
+          address: "111 W 40th St, New York, NY",
+          area: "Times Sq",
+          safety: "dedicated",
+          safetyLabel: "100% Gluten-Free",
+          planNote: "Sun lunch backup (by Bryant Park)",
+          desc: "100% gluten-free, conveniently located right by Bryant Park."
+        },
+        {
+          name: "twentyonegrains",
+          address: "152 W 52nd St, New York, NY",
+          area: "Times Sq",
+          safety: "dedicated",
+          safetyLabel: "Gluten-Free (Per Guides)",
+          planNote: "Midtown backup option",
+          desc: "Gluten-free per local guides. Confirm hours & celiac protocol by phone."
+        },
+        {
+          name: "Posh Pop Bakeshop (Midtown)",
+          address: "315 W 39th St, New York, NY",
+          area: "Times Sq",
+          safety: "dedicated",
+          safetyLabel: "100% Gluten-Free Bakery",
+          planNote: "Optional Sun night dessert",
+          desc: "100% gluten-free bakery near Times Square/Midtown — check if open after Rockettes."
+        },
+        {
+          name: "Loeb Boathouse (Central Park)",
+          address: "Park Dr N, E 72nd St, New York, NY",
+          area: "Park / Grand Central",
+          safety: "friendly",
+          safetyLabel: "Marks GF Items · Confirm",
+          planNote: "Sat Central Park snack/cocoa option",
+          desc: "Near Bethesda Terrace; marks gluten-free items on its menu. Confirm winter hours and celiac handling."
+        },
+        {
+          name: "Grand Central & 70 Vanderbilt Ave",
+          address: "70 Vanderbilt Ave, New York, NY",
+          area: "Park / Grand Central",
+          safety: "friendly",
+          safetyLabel: "Confirm Before Relying",
+          planNote: "Near SUMMIT One Vanderbilt",
+          desc: "Reviewers mention GF hot dogs & donuts inside Grand Central, and a chicken spot at 70 Vanderbilt Ave with dedicated fryers. Confirm protocols before relying on these."
+        },
+        {
+          name: "Friedman's Herald Square",
+          address: "132 W 31st St, New York, NY",
+          area: "Penn / Macy's",
+          safety: "dedicated",
+          safetyLabel: "Celiac-Safe (Per Guides)",
+          planNote: "Mon before noon train",
+          desc: "Located on the 8th floor. Great for a quick celiac-safe snack or lunch near Macy's and Penn Station."
+        }
+      ],
+      foodPlaces: [
+        // Kid-friendly FiDi
+        {
+          name: "Eataly Downtown",
+          address: "Oculus, 101 Liberty St, New York, NY",
+          area: "FiDi",
+          category: "kid",
+          gfNote: "Has GF pasta/pizza (shared kitchen — ask cross-contact)",
+          desc: "Big Italian market with pizza, pasta, gelato, and lots of choice so everyone finds something. Highly rated for families."
+        },
+        {
+          name: "Shake Shack (Fulton St)",
+          address: "200 Broadway, New York, NY",
+          area: "FiDi",
+          category: "both",
+          gfNote: "Not celiac-safe",
+          desc: "Burgers, hot dogs, chicken sandwiches, and shakes. Quick and easy with kids."
+        },
+        {
+          name: "Sons of Thunder",
+          address: "225 Pearl St, New York, NY",
+          area: "FiDi",
+          category: "both",
+          gfNote: "Not celiac-safe",
+          desc: "At Platt St, steps from Nester Finn. Fresh fish tacos, salmon tostadas, and poke."
+        },
+        {
+          name: "Pearl Street Diner",
+          address: "1 Platt St, New York, NY",
+          area: "FiDi",
+          category: "kid",
+          gfNote: "Not celiac-safe",
+          desc: "Right on site at the hotel. Familiar diner menu for picky eaters."
+        },
+        // Non-GF FiDi
+        {
+          name: "Burger Burger",
+          address: "77 Pearl St, New York, NY",
+          area: "FiDi",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Casual burger spot near Hanover Square."
+        },
+        {
+          name: "Zaitzeff",
+          address: "72 Nassau St, New York, NY",
+          area: "FiDi",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Local FiDi burger spot."
+        },
+        {
+          name: "Harry's Steakhouse",
+          address: "1 Hanover Square, New York, NY",
+          area: "FiDi",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Classic FiDi steakhouse praised by the Wall Street Journal; best for a special dinner (reserve)."
+        },
+        {
+          name: "Chick-fil-A (Fulton St)",
+          address: "144 Fulton St, New York, NY",
+          area: "FiDi",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Easy, familiar chicken option for kids."
+        },
+        // Kid-friendly Times Sq / Midtown
+        {
+          name: "Junior's Restaurant & Bakery",
+          address: "1515 Broadway, New York, NY",
+          area: "Times Sq",
+          category: "kid",
+          gfNote: "Not celiac-safe",
+          desc: "Famous cheesecake and a big kid-friendly menu — a classic Times Square family stop."
+        },
+        {
+          name: "Havana Central",
+          address: "151 W 46th St, New York, NY",
+          area: "Times Sq",
+          category: "kid",
+          gfNote: "Not celiac-safe",
+          desc: "Lively Cuban restaurant very close to Hyatt Centric, popular with families."
+        },
+        {
+          name: "Carmine's / Virgil's BBQ / John's Pizzeria / Hard Rock",
+          address: "Times Square, New York, NY",
+          area: "Times Sq",
+          category: "kid",
+          gfNote: "Not celiac-safe",
+          desc: "Family-style Italian (Carmine's), Virgil's Real BBQ, John's Pizzeria of Times Square, and Hard Rock Cafe — all frequently recommended for families near Times Square."
+        },
+        {
+          name: "Bill's Bar and Burger",
+          address: "16 W 51st St, Rockefeller Center, New York, NY",
+          area: "Times Sq",
+          category: "kid",
+          gfNote: "Not celiac-safe",
+          desc: "Rated ~4.3 on OpenTable; convenient burger spot right near the Rockefeller tree."
+        },
+        {
+          name: "Ellen's Stardust Diner",
+          address: "1650 Broadway, New York, NY",
+          area: "Times Sq",
+          category: "kid",
+          gfNote: "Not celiac-safe",
+          desc: "Singing waiters — a fun stop if you change your mind (expect waits; not celiac-safe)."
+        },
+        {
+          name: "Los Tacos No. 1",
+          address: "229 W 43rd St, New York, NY",
+          area: "Times Sq",
+          category: "both",
+          gfNote: "Not celiac-safe",
+          desc: "Highly rated tacos a few minutes from Hyatt Centric. Quick service, kid-friendly, great pre-Rockettes option."
+        },
+        // Savory Times Sq / Hell's Kitchen
+        {
+          name: "Burger Joint",
+          address: "119 W 56th St, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Inside Le Parker Meridien; rated ~8.4 on Foursquare, close to Central Park South & The Plaza."
+        },
+        {
+          name: "5 Napkin Burger",
+          address: "630 9th Ave, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Popular pre-show burger spot near Times Square. Works well for quick Sunday 5:15 PM pre-Rockettes dinner."
+        },
+        {
+          name: "Hell's Kitchen Burger",
+          address: "Hell's Kitchen, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Reviewers like its buttermilk chicken burger and wings."
+        },
+        {
+          name: "Koji Chicken",
+          address: "Hell's Kitchen, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Reviewers praise its fried chicken sandwiches and Nashville hot chicken."
+        },
+        {
+          name: "Dave's Hot Chicken & Raising Cane's",
+          address: "Times Square, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Fast, kid-friendly chicken options in Midtown West / Times Square (note: Raising Cane's can have long waits)."
+        },
+        {
+          name: "Gallagher's Steakhouse",
+          address: "228 W 52nd St, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Classic Theater District steakhouse, best for a special dinner. Book ahead & ask for early seatings with kids."
+        },
+        {
+          name: "Empire Steak House Times Square",
+          address: "Empire Steak House Times Square, New York, NY",
+          area: "Times Sq",
+          category: "savory",
+          gfNote: "Not celiac-safe",
+          desc: "Steakhouse with a rooftop Times Square view; reservations recommended before a show."
+        },
+        // Treats & Sweets
+        {
+          name: "Magnolia Bakery (Rockefeller)",
+          address: "1240 6th Ave, Rockefeller Center, New York, NY",
+          area: "Times Sq",
+          category: "treats",
+          gfNote: "Not celiac-safe",
+          desc: "Famous banana pudding and cupcakes right by Rockefeller Center."
+        },
+        {
+          name: "Doughnut Plant",
+          address: "Doughnut Plant Times Square, New York, NY",
+          area: "Times Sq",
+          category: "treats",
+          gfNote: "Not celiac-safe",
+          desc: "Fun donuts the kids will love in Times Square / Midtown."
+        },
+        {
+          name: "Hershey's Chocolate World & M&M's World",
+          address: "Times Square, New York, NY",
+          area: "Times Sq",
+          category: "treats",
+          gfNote: "Check packaging for celiac",
+          desc: "Big candy stores and milkshakes right in Times Square — huge hit with kids 6–12."
+        },
+        {
+          name: "Serendipity 3",
+          address: "225 E 60th St, New York, NY",
+          area: "Village / Park",
+          category: "treats",
+          gfNote: "Not celiac-safe",
+          desc: "Famous frozen hot chocolate and big sundaes, near The Plaza and Central Park."
+        },
+        {
+          name: "Posh Pop Bakeshop (Village & Midtown)",
+          address: "192 Bleecker St, New York, NY",
+          area: "Village / Park",
+          category: "treats",
+          gfNote: "100% Gluten-Free!",
+          isGfSafe: true,
+          desc: "100% gluten-free treats so everyone (including your celiac friend) can join in. Locations at 192 Bleecker St & 315 W 39th St."
+        }
+      ],
+      restrooms: [
+        {
+          name: "Bryant Park Public Restrooms",
+          address: "Bryant Park, W 42nd St, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: true,
+          dayTag: "Sun 4:15 PM stop",
+          desc: "Beaux-Arts building in the NE part of the park behind the NYPL steps on 42nd St. Fresh flowers, classical music, and attendants — widely called the cleanest free public restroom in NYC. Best stop of the trip!"
+        },
+        {
+          name: "Kimpton Muse Hotel",
+          address: "130 W 46th St, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: true,
+          dayTag: "Sun · Near Hyatt",
+          desc: "One block off Times Square and near Hyatt Centric. Described as having some of the coolest restrooms around — walk left of the front desk, just before the restaurant."
+        },
+        {
+          name: "Greeley Square Public Bathrooms",
+          address: "Greeley Square, W 33rd St & Broadway, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: true,
+          dayTag: "Mon 10:00 AM stop",
+          desc: "Recently renovated and right next to the two-story Christmas Carousel. Convenient before heading to Penn Station."
+        },
+        {
+          name: "Rockefeller Center Concourse Level",
+          address: "30 Rockefeller Plaza, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: true,
+          dayTag: "Sun morning",
+          desc: "Easy underground restrooms below ground near the tree, rink, and FAO Schwarz. Nearby backups: Saks Fifth Ave (611 Fifth Ave) or Bergdorf Goodman."
+        },
+        {
+          name: "Fulton Center",
+          address: "200 Broadway, Fulton Center, New York, NY",
+          area: "Lower Manhattan",
+          unique: false,
+          dayTag: "3 min from Nester Finn",
+          desc: "Inside the Fulton St subway hub; listed among Lower Manhattan's better restrooms. Good stop Saturday morning."
+        },
+        {
+          name: "Oculus (WTC Transportation Hub)",
+          address: "World Trade Center Oculus, New York, NY",
+          area: "Lower Manhattan",
+          unique: false,
+          dayTag: "Near 9/11 Memorial",
+          desc: "Listed as clean and easy to find near the 9/11 Memorial and Eataly Downtown."
+        },
+        {
+          name: "Brookfield Place / Winter Garden",
+          address: "230 Vesey St, New York, NY",
+          area: "Lower Manhattan",
+          unique: false,
+          dayTag: "Cleanest in FiDi",
+          desc: "Frequently called one of the cleanest restrooms in the Financial District. Great before or after Battery Park."
+        },
+        {
+          name: "Battery Park & Liberty Island",
+          address: "Battery Park, New York, NY",
+          area: "Lower Manhattan",
+          unique: false,
+          dayTag: "Fri 1:00 PM stop",
+          desc: "Restrooms available at both Battery Park and Liberty Island. Go before boarding the ferry since the island can have lines."
+        },
+        {
+          name: "Washington Square Park",
+          address: "Washington Square Park, New York, NY",
+          area: "Village & Brooklyn",
+          unique: false,
+          dayTag: "Sat evening",
+          desc: "Public restrooms — so-so cleanliness, fine in a pinch. (Note: Saturday has no unusual/unique bathrooms on the route.)"
+        },
+        {
+          name: "Brooklyn Bridge Park / DUMBO",
+          address: "Brooklyn Bridge Park, Brooklyn, NY",
+          area: "Village & Brooklyn",
+          unique: false,
+          dayTag: "If visiting DUMBO",
+          desc: "Restrooms at the park; Shake Shack and West Elm in DUMBO are also listed as options."
+        },
+        {
+          name: "FAO Schwarz",
+          address: "30 Rockefeller Plaza, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: false,
+          dayTag: "Sun morning",
+          desc: "Near Rockefeller Center; confirm restrooms inside the store."
+        },
+        {
+          name: "Grand Central Terminal",
+          address: "89 E 42nd St, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: false,
+          dayTag: "Sat SUMMIT stop",
+          desc: "Lower concourse near the food court (also restrooms inside One Vanderbilt). Grand architecture, though can be crowded at rush hour."
+        },
+        {
+          name: "Central Park & Apple Store 59th St",
+          address: "767 5th Ave, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: false,
+          dayTag: "Sat 1:30 PM stop",
+          desc: "Park restrooms vary (Loeb Boathouse area & Heckscher Playground). Apple Store at 59th St & Fifth Ave has a single-person restroom with usually little wait."
+        },
+        {
+          name: "Marriott Marquis Lobby",
+          address: "1535 Broadway, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: false,
+          dayTag: "Near Times Square",
+          desc: "Listed as a clean option near Times Square — located to the left of the front desk."
+        },
+        {
+          name: "Macy's Herald Square",
+          address: "151 W 34th St, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: false,
+          dayTag: "Mon morning",
+          desc: "Basement and shoe-department restrooms. Good stop before heading into Penn Station."
+        },
+        {
+          name: "Moynihan Train Hall",
+          address: "421 8th Ave, New York, NY",
+          area: "Midtown & Times Sq",
+          unique: false,
+          dayTag: "Fri arrival & Mon train",
+          desc: "Right next to Penn Station; often listed among the cleaner transit-hub restrooms."
+        }
+      ],
+      tips: [
+        "Pack hats, gloves, and warm layers — the Brooklyn Bridge and waterfront are windy.",
+        "Use the subway or cabs between areas; keep walking blocks short with the younger kids (ages 6–12).",
+        "Sunday is the busiest day for Midtown holiday lights — follow the planned order (FAO → Rockefeller/5th Ave → Brunch → Rest → Bryant Park → Dinner → Rockettes).",
+        "Carry gluten-free snacks every day — hungry kids melt down fast and celiac-safe options take planning.",
+        "Confirm restaurant hours and celiac protocols by phone before each meal, as kitchens change.",
+        "Restrooms with kids: stop right before every ferry, show, and long walk; single-person family restrooms are easiest at Apple Stores, Starbucks, and hotel lobbies. Pack hand sanitizer, wipes, and a small pouch of tissue."
+      ]
+    };
+
+    // App State
+    const state = {
+      tab: "schedule",
+      day: "fri",
+      gfArea: "All",
+      gfSafety: "All",
+      foodCat: "All",
+      foodArea: "All",
+      restroomArea: "All",
+      search: "",
+      checkedBookings: {}
+    };
+
+    try {
+      const saved = localStorage.getItem("nyc_xmas_2026_bookings");
+      if (saved) state.checkedBookings = JSON.parse(saved);
+    } catch (e) {
+      state.checkedBookings = {};
+    }
+
+    function saveBookings() {
+      try {
+        localStorage.setItem("nyc_xmas_2026_bookings", JSON.stringify(state.checkedBookings));
+      } catch (e) {}
+    }
+
+    function mapsUrl(query) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied " + label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied " + label);
+      } catch (e) {
+        showToast("Address: " + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderBadges(badges) {
+      if (!badges || !badges.length) return "";
+      return '<div class="badge-row">' + badges.map(b =>
+        `<span class="badge ${b.cls}">${esc(b.text)}</span>`
+      ).join("") + '</div>';
+    }
+
+    function renderMapAction(address, label) {
+      if (!address) return "";
+      return `
+        <div class="card-actions">
+          <a class="action-link maps" href="${mapsUrl(address)}" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${esc(label || "Open in Maps")}
+          </a>
+          <button type="button" class="action-link copy-addr-btn" data-copy="${esc(address)}">
+            Copy Address
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSchedule() {
+      const dayObj = TRIP_DATA.days.find(d => d.id === state.day) || TRIP_DATA.days[0];
+      const dayPills = TRIP_DATA.days.map(d =>
+        `<button type="button" class="pill ${d.id === state.day ? "active" : ""}" data-day="${d.id}">${esc(d.short)}</button>`
+      ).join("");
+
+      const stopsHtml = dayObj.stops.map(s => {
+        const cardCls = s.highlight === "birthday"
+          ? "stop-card highlight-birthday"
+          : s.highlight === "backup"
+            ? "stop-card highlight-backup"
+            : "stop-card";
+        const timeCls = s.highlight === "birthday" ? "time-pill alert" : "time-pill";
+        return `
+          <article class="${cardCls}">
+            <span class="${timeCls}">${esc(s.time)}</span>
+            <h3 class="stop-title">${esc(s.title)}</h3>
+            ${s.address ? `<p class="stop-address">${esc(s.address)}</p>` : ""}
+            <p class="stop-desc">${esc(s.desc)}</p>
+            ${renderBadges(s.badges)}
+            ${s.address ? renderMapAction(s.address) : ""}
+          </article>
+        `;
+      }).join("");
+
+      return `
+        <div class="pill-row" role="tablist" aria-label="Trip days">
+          ${dayPills}
+        </div>
+        <section class="day-banner">
+          <div class="day-banner-top">
+            <div>
+              <h2 class="day-title">${esc(dayObj.title)}</h2>
+              <p class="day-hotel">🏨 ${esc(dayObj.hotel)}</p>
+            </div>
+          </div>
+          <div class="quick-jumps">
+            <button type="button" class="jump-chip" data-jump-tab="gf" data-jump-area="${esc(dayObj.defaultArea)}">
+              🛡️ GF nearby (${esc(dayObj.defaultArea)})
+            </button>
+            <button type="button" class="jump-chip" data-jump-tab="restrooms" data-jump-area="${esc(dayObj.defaultRestroomArea)}">
+              🚻 Restrooms nearby
+            </button>
+            <button type="button" class="jump-chip" data-jump-tab="food" data-jump-area="${esc(dayObj.defaultArea === "FiDi" ? "FiDi" : "Times Sq")}">
+              🍔 Kid food nearby
+            </button>
+          </div>
+        </section>
+        <div class="timeline">
+          ${stopsHtml}
+        </div>
+      `;
+    }
+
+    function renderGF() {
+      const areas = ["All", "FiDi", "Village", "Times Sq", "Park / Grand Central", "Penn / Macy's"];
+      const safeties = [
+        { id: "All", label: "All GF Spots" },
+        { id: "dedicated", label: "Dedicated / 100% GF" },
+        { id: "friendly", label: "GF-Friendly (Ask)" }
+      ];
+
+      const filtered = TRIP_DATA.gfPlaces.filter(p => {
+        const matchArea = state.gfArea === "All" || p.area === state.gfArea;
+        const matchSafety = state.gfSafety === "All" || p.safety === state.gfSafety;
+        return matchArea && matchSafety;
+      });
+
+      const areaPills = areas.map(a =>
+        `<button type="button" class="pill ${state.gfArea === a ? "active" : ""}" data-gf-area="${esc(a)}">${esc(a)}</button>`
+      ).join("");
+
+      const safetyPills = safeties.map(s =>
+        `<button type="button" class="pill ${state.gfSafety === s.id ? "sub-active" : ""}" data-gf-safety="${s.id}">${esc(s.label)}</button>`
+      ).join("");
+
+      const cardsHtml = filtered.length
+        ? filtered.map(p => `
+          <article class="place-card">
+            <div class="place-header">
+              <h3 class="place-name">${esc(p.name)}</h3>
+              <span class="place-area">${esc(p.area)}</span>
+            </div>
+            <p class="stop-address">${esc(p.address)}</p>
+            <div class="badge-row">
+              <span class="badge ${p.safety === "dedicated" ? "badge-gf" : "badge-warn"}">${esc(p.safetyLabel)}</span>
+              ${p.planNote ? `<span class="badge badge-info">${esc(p.planNote)}</span>` : ""}
+            </div>
+            <p class="stop-desc">${esc(p.desc)}</p>
+            ${renderMapAction(p.address)}
+          </article>
+        `).join("")
+        : `<div class="empty-state"><strong>No gluten-free spots match this filter.</strong><p>Try switching area or safety level.</p></div>`;
+
+      return `
+        <div class="callout callout-gf">
+          <strong>Celiac Safety Reminder</strong>
+          Dedicated/separate-kitchen options in this plan: Springbone Kitchen, Senza Gluten, Posh Pop, Friedman's, Little Beet, twentyonegrains, and Kesté (separate kitchen). Always confirm hours and celiac protocols by phone, since kitchens change.
+        </div>
+        <div class="pill-row" aria-label="Filter by neighborhood">${areaPills}</div>
+        <div class="pill-row" aria-label="Filter by celiac level">${safetyPills}</div>
+        <div class="section-label"><span>Gluten-Free Spots (${filtered.length})</span></div>
+        <div class="place-list">${cardsHtml}</div>
+      `;
+    }
+
+    function renderFood() {
+      const cats = [
+        { id: "All", label: "All Spots" },
+        { id: "kid", label: "Kid-Friendly (6–12)" },
+        { id: "treats", label: "Treats & Sweets" },
+        { id: "savory", label: "Burgers / Chicken / Tacos / Steak" }
+      ];
+      const areas = ["All", "FiDi", "Times Sq", "Village / Park"];
+
+      const filtered = TRIP_DATA.foodPlaces.filter(p => {
+        const matchArea = state.foodArea === "All" || p.area === state.foodArea;
+        let matchCat = true;
+        if (state.foodCat === "kid") matchCat = p.category === "kid" || p.category === "both";
+        else if (state.foodCat === "savory") matchCat = p.category === "savory" || p.category === "both";
+        else if (state.foodCat === "treats") matchCat = p.category === "treats";
+        return matchArea && matchCat;
+      });
+
+      const catPills = cats.map(c =>
+        `<button type="button" class="pill ${state.foodCat === c.id ? "active" : ""}" data-food-cat="${c.id}">${esc(c.label)}</button>`
+      ).join("");
+
+      const areaPills = areas.map(a =>
+        `<button type="button" class="pill ${state.foodArea === a ? "sub-active" : ""}" data-food-area="${esc(a)}">${esc(a)}</button>`
+      ).join("");
+
+      const cardsHtml = filtered.length
+        ? filtered.map(p => {
+          const catBadge = p.category === "treats"
+            ? { text: "Treats & Sweets", cls: "badge-gold" }
+            : p.category === "kid"
+              ? { text: "Kid-Friendly", cls: "badge-info" }
+              : p.category === "both"
+                ? { text: "Kid-Friendly & Quick", cls: "badge-info" }
+                : { text: "Burgers / Chicken / Tacos / Steak", cls: "badge-neutral" };
+          return `
+            <article class="place-card">
+              <div class="place-header">
+                <h3 class="place-name">${esc(p.name)}</h3>
+                <span class="place-area">${esc(p.area)}</span>
+              </div>
+              <p class="stop-address">${esc(p.address)}</p>
+              <div class="badge-row">
+                <span class="badge ${catBadge.cls}">${esc(catBadge.text)}</span>
+                <span class="badge ${p.isGfSafe ? "badge-gf" : "badge-danger"}">${esc(p.gfNote)}</span>
+              </div>
+              <p class="stop-desc">${esc(p.desc)}</p>
+              ${renderMapAction(p.address)}
+            </article>
+          `;
+        }).join("")
+        : `<div class="empty-state"><strong>No food spots match this filter.</strong><p>Try selecting "All" for area or category.</p></div>`;
+
+      return `
+        <div class="callout callout-warn">
+          <strong>Not Celiac-Safe Unless Noted</strong>
+          These spots are for group members who eat gluten (except Posh Pop Bakeshop, which is 100% GF). Confirm hours ahead. For Sun 5:15 PM pre-Rockettes dinner, Los Tacos No. 1 or 5 Napkin Burger are fast near Hyatt Centric; book steakhouses ahead for early seatings.
+        </div>
+        <div class="pill-row" aria-label="Filter by food category">${catPills}</div>
+        <div class="pill-row" aria-label="Filter by area">${areaPills}</div>
+        <div class="section-label"><span>Food &amp; Treats (${filtered.length})</span></div>
+        <div class="place-list">${cardsHtml}</div>
+      `;
+    }
+
+    function renderRestrooms() {
+      const areas = ["All", "Cool & Unique", "Lower Manhattan", "Village & Brooklyn", "Midtown & Times Sq"];
+
+      const filtered = TRIP_DATA.restrooms.filter(r => {
+        if (state.restroomArea === "All") return true;
+        if (state.restroomArea === "Cool & Unique") return r.unique;
+        return r.area === state.restroomArea;
+      });
+
+      const areaPills = areas.map(a =>
+        `<button type="button" class="pill ${state.restroomArea === a ? "active" : ""}" data-restroom-area="${esc(a)}">${a === "Cool & Unique" ? "✨ " + esc(a) : esc(a)}</button>`
+      ).join("");
+
+      const cardsHtml = filtered.map(r => `
+        <article class="place-card ${r.unique ? "featured" : ""}">
+          <div class="place-header">
+            <h3 class="place-name">${r.unique ? "✨ " : ""}${esc(r.name)}</h3>
+            <span class="place-area">${esc(r.area)}</span>
+          </div>
+          <p class="stop-address">${esc(r.address)}</p>
+          <div class="badge-row">
+            ${r.unique ? '<span class="badge badge-gold">Cool / Standout Stop</span>' : ""}
+            ${r.dayTag ? `<span class="badge badge-info">${esc(r.dayTag)}</span>` : ""}
+          </div>
+          <p class="stop-desc">${esc(r.desc)}</p>
+          ${renderMapAction(r.address)}
+        </article>
+      `).join("");
+
+      return `
+        <div class="callout callout-info">
+          <strong>Restroom Strategy (Winter &amp; Kids)</strong>
+          Winter park hours are shorter (~8 AM–dusk). Go before every ferry, show, and long walk. Single-person family restrooms are easiest at Apple Stores, Starbucks, and hotel lobbies. Pack hand sanitizer, wipes, and tissues.
+        </div>
+        <div class="pill-row" aria-label="Filter restrooms by area">${areaPills}</div>
+        <div class="section-label"><span>Clean &amp; Notable Restrooms (${filtered.length})</span></div>
+        <div class="place-list">${cardsHtml}</div>
+      `;
+    }
+
+    function renderBookAndTips() {
+      const total = TRIP_DATA.bookings.length;
+      const doneCount = TRIP_DATA.bookings.filter(b => state.checkedBookings[b.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const checklistHtml = TRIP_DATA.bookings.map(b => {
+        const isDone = !!state.checkedBookings[b.id];
+        return `
+          <div class="check-card ${isDone ? "done" : ""}" data-booking-id="${b.id}" role="checkbox" aria-checked="${isDone}" tabindex="0">
+            <span class="check-box" aria-hidden="true">${isDone ? "✓" : ""}</span>
+            <div style="flex: 1; min-width: 0;">
+              <p class="check-title">${esc(b.title)}</p>
+              <div class="badge-row" style="margin-top: 2px; margin-bottom: 5px;">
+                <span class="badge badge-danger">${esc(b.when)}</span>
+              </div>
+              <p class="check-desc">${esc(b.details)}</p>
+              ${b.url ? `<div class="card-actions" style="margin-top: 8px;"><a class="action-link maps" href="${b.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Visit ${esc(b.urlLabel)} ↗</a></div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const hotelsHtml = TRIP_DATA.hotels.map(h => `
+        <article class="place-card">
+          <div class="place-header">
+            <h3 class="place-name">🏨 ${esc(h.name)}</h3>
+            <span class="place-area">${esc(h.area)}</span>
+          </div>
+          <p class="stop-address">${esc(h.address)}</p>
+          <div class="badge-row">
+            <span class="badge badge-info">${esc(h.dates)}</span>
+          </div>
+          <p class="stop-desc">${esc(h.notes)}</p>
+          ${renderMapAction(h.address)}
+        </article>
+      `).join("");
+
+      const tipsHtml = TRIP_DATA.tips.map(t => `<li>${esc(t)}</li>`).join("");
+
+      return `
+        <div class="callout callout-gf" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:180px;">
+            <strong>Shared Group Planner (Google Sheets)</strong>
+            Edit bookings, add confirmation numbers, or leave group notes in Drive.
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/18qnLdYHWUd7liXskhxZ8k0jg6UWUV84wfrjuldFdfgs/edit" target="_blank" rel="noopener noreferrer" class="action-link maps" style="background:var(--pine);color:#fff;border-color:var(--pine);white-space:nowrap;">
+            Open Sheet ↗
+          </a>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-top">
+            <span>Book Now Checklist</span>
+            <span>${doneCount} / ${total} booked (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+        ${checklistHtml}
+        <div class="section-label" id="hotelsSection"><span>Hotels</span></div>
+        <div class="place-list">${hotelsHtml}</div>
+        <div class="section-label"><span>Trip Tips</span></div>
+        <div class="tip-card">
+          <ul class="tip-list">${tipsHtml}</ul>
+        </div>
+      `;
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const results = [];
+
+      TRIP_DATA.days.forEach(d => {
+        d.stops.forEach(s => {
+          const hay = (d.short + " " + s.time + " " + s.title + " " + s.address + " " + s.desc).toLowerCase();
+          if (hay.includes(q)) {
+            results.push({
+              group: "Schedule · " + d.short,
+              title: s.time + " — " + s.title,
+              address: s.address,
+              desc: s.desc,
+              badge: { text: d.short, cls: "badge-info" }
+            });
+          }
+        });
+      });
+
+      TRIP_DATA.gfPlaces.forEach(p => {
+        const hay = (p.name + " " + p.address + " " + p.area + " " + p.safetyLabel + " " + p.desc + " " + p.planNote + " gluten free celiac").toLowerCase();
+        if (hay.includes(q)) {
+          results.push({
+            group: "Gluten-Free",
+            title: p.name,
+            address: p.address,
+            desc: p.desc + (p.planNote ? " (" + p.planNote + ")" : ""),
+            badge: { text: p.safetyLabel, cls: p.safety === "dedicated" ? "badge-gf" : "badge-warn" }
+          });
+        }
+      });
+
+      TRIP_DATA.foodPlaces.forEach(p => {
+        const hay = (p.name + " " + p.address + " " + p.area + " " + p.desc + " " + p.gfNote + " kid friendly food").toLowerCase();
+        if (hay.includes(q)) {
+          results.push({
+            group: "Kids & Food",
+            title: p.name,
+            address: p.address,
+            desc: p.desc,
+            badge: { text: p.gfNote, cls: p.isGfSafe ? "badge-gf" : "badge-danger" }
+          });
+        }
+      });
+
+      TRIP_DATA.restrooms.forEach(r => {
+        const hay = (r.name + " " + r.address + " " + r.area + " " + r.desc + " " + r.dayTag + " restroom bathroom toilet").toLowerCase();
+        if (hay.includes(q)) {
+          results.push({
+            group: "Restrooms",
+            title: (r.unique ? "✨ " : "") + r.name,
+            address: r.address,
+            desc: r.desc,
+            badge: { text: r.area, cls: r.unique ? "badge-gold" : "badge-info" }
+          });
+        }
+      });
+
+      TRIP_DATA.hotels.forEach(h => {
+        const hay = (h.name + " " + h.address + " " + h.area + " " + h.notes + " hotel").toLowerCase();
+        if (hay.includes(q)) {
+          results.push({
+            group: "Hotels",
+            title: "🏨 " + h.name,
+            address: h.address,
+            desc: h.dates + " — " + h.notes,
+            badge: { text: h.area, cls: "badge-neutral" }
+          });
+        }
+      });
+
+      if (!results.length) {
+        return `<div class="empty-state"><strong>No matches for "${esc(query)}"</strong><p>Try searching for a street, neighborhood (FiDi, Times Sq, Village), "restroom", "GF", or a stop name.</p></div>`;
+      }
+
+      return `
+        <div class="section-label"><span>Search Results (${results.length})</span></div>
+        <div class="place-list">
+          ${results.map(item => `
+            <article class="place-card">
+              <div class="place-header">
+                <h3 class="place-name">${esc(item.title)}</h3>
+                <span class="place-area">${esc(item.group)}</span>
+              </div>
+              ${item.address ? `<p class="stop-address">${esc(item.address)}</p>` : ""}
+              <div class="badge-row">
+                <span class="badge ${item.badge.cls}">${esc(item.badge.text)}</span>
+              </div>
+              <p class="stop-desc">${esc(item.desc)}</p>
+              ${item.address ? renderMapAction(item.address) : ""}
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById("mainContent");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", !state.search.trim() && btn.dataset.tab === state.tab);
+      });
+
+      if (state.search.trim()) {
+        main.innerHTML = renderSearchResults(state.search);
+      } else if (state.tab === "schedule") {
+        main.innerHTML = renderSchedule();
+      } else if (state.tab === "gf") {
+        main.innerHTML = renderGF();
+      } else if (state.tab === "food") {
+        main.innerHTML = renderFood();
+      } else if (state.tab === "restrooms") {
+        main.innerHTML = renderRestrooms();
+      } else {
+        main.innerHTML = renderBookAndTips();
+      }
+    }
+
+    // Delegated Event Listeners
+    document.querySelector(".bottom-nav").addEventListener("click", e => {
+      const btn = e.target.closest(".nav-btn");
+      if (!btn) return;
+      state.tab = btn.dataset.tab;
+      state.search = "";
+      document.getElementById("globalSearch").value = "";
+      document.getElementById("searchClear").classList.remove("visible");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("hotelsQuickBtn").addEventListener("click", () => {
+      state.tab = "book";
+      state.search = "";
+      document.getElementById("globalSearch").value = "";
+      document.getElementById("searchClear").classList.remove("visible");
+      render();
+      setTimeout(() => {
+        const el = document.getElementById("hotelsSection");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    });
+
+    const searchInput = document.getElementById("globalSearch");
+    const searchClear = document.getElementById("searchClear");
+
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      searchClear.classList.toggle("visible", state.search.length > 0);
+      render();
+    });
+
+    searchClear.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      render();
+      searchInput.focus();
+    });
+
+    document.getElementById("mainContent").addEventListener("click", e => {
+      const dayBtn = e.target.closest("[data-day]");
+      if (dayBtn) {
+        state.day = dayBtn.dataset.day;
+        render();
+        return;
+      }
+
+      const jumpBtn = e.target.closest("[data-jump-tab]");
+      if (jumpBtn) {
+        const targetTab = jumpBtn.dataset.jumpTab;
+        const targetArea = jumpBtn.dataset.jumpArea;
+        state.tab = targetTab;
+        if (targetTab === "gf") state.gfArea = targetArea;
+        if (targetTab === "restrooms") state.restroomArea = targetArea;
+        if (targetTab === "food") {
+          state.foodArea = targetArea;
+          state.foodCat = "kid";
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const gfAreaBtn = e.target.closest("[data-gf-area]");
+      if (gfAreaBtn) {
+        state.gfArea = gfAreaBtn.dataset.gfArea;
+        render();
+        return;
+      }
+
+      const gfSafetyBtn = e.target.closest("[data-gf-safety]");
+      if (gfSafetyBtn) {
+        state.gfSafety = gfSafetyBtn.dataset.gfSafety;
+        render();
+        return;
+      }
+
+      const foodCatBtn = e.target.closest("[data-food-cat]");
+      if (foodCatBtn) {
+        state.foodCat = foodCatBtn.dataset.foodCat;
+        render();
+        return;
+      }
+
+      const foodAreaBtn = e.target.closest("[data-food-area]");
+      if (foodAreaBtn) {
+        state.foodArea = foodAreaBtn.dataset.foodArea;
+        render();
+        return;
+      }
+
+      const rrAreaBtn = e.target.closest("[data-restroom-area]");
+      if (rrAreaBtn) {
+        state.restroomArea = rrAreaBtn.dataset.restroomArea;
+        render();
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-addr-btn");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy, "address");
+        return;
+      }
+
+      const checkCard = e.target.closest("[data-booking-id]");
+      if (checkCard && !e.target.closest("a")) {
+        const id = checkCard.dataset.bookingId;
+        state.checkedBookings[id] = !state.checkedBookings[id];
+        saveBookings();
+        render();
+        showToast(state.checkedBookings[id] ? "Marked as booked" : "Unmarked");
+      }
+    });
+
+    document.getElementById("mainContent").addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        const checkCard = e.target.closest("[data-booking-id]");
+        if (checkCard) {
+          e.preventDefault();
+          const id = checkCard.dataset.bookingId;
+          state.checkedBookings[id] = !state.checkedBookings[id];
+          saveBookings();
+          render();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
